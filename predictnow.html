@@ -1,0 +1,178 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Now - Diabetes Prediction System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a1a2e, #16213e);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(255, 105, 180, 0.2);
+            border-bottom: 2px solid hotpink;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0px 0px 20px hotpink;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            text-transform: uppercase;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 0 20px cyan;
+            backdrop-filter: blur(10px);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        h2 {
+            font-size: 2em;
+            background: linear-gradient(90deg, cyan, #00ffcc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+            color: cyan;
+        }
+
+        input {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid cyan;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        button {
+            background: hotpink;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s ease-in-out;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        button:hover {
+            background: #00ffcc;
+            box-shadow: 0px 0px 40px #00ffcc;
+            transform: scale(1.1);
+        }
+
+        .glowing-box {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0px 0px 30px #0ff;
+            border-radius: 50%;
+            animation: moveAround 10s infinite alternate ease-in-out;
+        }
+
+        footer {
+            background: rgba(0, 255, 255, 0.2);
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            border-top: 2px solid cyan;
+            box-shadow: 0px 0px 20px cyan;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            font-size: 1.2em;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes moveAround {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(50vw, 50vh); }
+            100% { transform: translate(-50vw, -50vh); }
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0px 0px 10px cyan; }
+            100% { text-shadow: 0px 0px 25px cyan; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Predict Now</h1>
+    </header>
+
+    <div class="container">
+        <h2>Enter Your Details</h2>
+        <form action="predicted.html" method="GET">
+            <label for="pregnancies">Pregnancies</label>
+            <input type="number" id="pregnancies" name="pregnancies" required>
+
+            <label for="glucose">Glucose</label>
+            <input type="number" id="glucose" name="glucose" required>
+
+            <label for="bloodpressure">Blood Pressure</label>
+            <input type="number" id="bloodpressure" name="bloodpressure" required>
+
+            <label for="skinthickness">Skin Thickness</label>
+            <input type="number" id="skinthickness" name="skinthickness" required>
+
+            <label for="insulin">Insulin</label>
+            <input type="number" id="insulin" name="insulin" required>
+
+            <label for="bmi">BMI</label>
+            <input type="number" step="0.1" id="bmi" name="bmi" required>
+
+            <label for="diabetespedigree">Diabetes Pedigree Function</label>
+            <input type="number" step="0.01" id="diabetespedigree" name="diabetespedigree" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" required>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+
+    <div class="glowing-box" style="top: 10%; left: 10%;"></div>
+    <div class="glowing-box" style="top: 70%; left: 50%;"></div>
+    <div class="glowing-box" style="top: 40%; left: 80%;"></div>
+
+    <footer>
+        <p>&copy; 2024 Diabetes Prediction System | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
